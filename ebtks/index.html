@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata and viewport config for mobile/desktop -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canzano Foundation - Everything But The Kitchen Sink</title>
+  <meta name="description" content="Installation tutorial and server details for Everything But The Kitchen Sink (MC 1.21.1) on the Canzano Foundation Minecraft network.">
+  
+  <!-- Custom inline SVG favicon matching the banner gradient -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2338bdf8'/><stop offset='50%25' stop-color='%23818cf8'/><stop offset='100%25' stop-color='%23e879f9'/></linearGradient></defs><rect width='64' height='64' rx='12' fill='%23121417'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='36' fill='url(%23g)'>E</text></svg>">
+
+  <style>
+    /* Base dark theme layout */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #121417;
+      color: #e6edf3;
+    }
+
+    /* Centers the main content block cleanly on the page */
+    .content-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #30363d;
+      margin: 20px 0;
+    }
+
+    /* Top navigation bar back to main Minecraft directory */
+    .top-nav {
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .top-nav a {
+      color: #58a6ff;
+      text-decoration: underline;
+    }
+
+    .top-nav a:hover {
+      color: #79c0ff;
+    }
+
+    /* Centered heading below the ASCII banner */
+    .pack-title {
+      text-align: center;
+      margin: 12px 0 6px;
+      font-size: 2.75rem;
+      font-weight: bold;
+      color: #f0f6fc;
+    }
+
+    /* Flexbox wrapper that securely keeps the wide ASCII banner centered */
+    .banner-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow-x: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    /* ASCII art text with Cyan-to-Violet-to-Magenta gradient */
+    pre.banner {
+      background-image: linear-gradient(
+        135deg,
+        #38bdf8 0%,
+        #818cf8 50%,
+        #e879f9 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+      font-family: monospace;
+      font-size: 38px;
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+      margin-bottom: 4px;
+      margin-top: 24px;
+      text-align: center;
+      white-space: pre !important;
+      word-wrap: normal !important;
+    }
+
+    /* Section box styling with smooth border transition */
+    .section-box {
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      background-color: #161b22;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-box:hover {
+      border-color: #484f58;
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+      color: #f0f6fc;
+    }
+
+    .section-box p {
+      color: #9ca3af;
+    }
+
+    .section-box a {
+      color: #58a6ff;
+    }
+
+    .section-box a:hover {
+      color: #79c0ff;
+    }
+
+    /* Server info layout: full-width address on top, 2x2 specs grid below */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background-color: #0d1117;
+      min-width: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .info-box:hover {
+      border-color: #818cf8;
+    }
+
+    .info-box-full {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #8b949e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Clickable server IP styling */
+    .ip-link {
+      color: #58a6ff;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: monospace;
+      font-size: 1.02rem;
+    }
+
+    .ip-link:hover {
+      color: #79c0ff;
+    }
+
+    /* Middle color of the banner gradient (#818cf8) */
+    .info-value {
+      font-family: monospace;
+      font-size: 1rem;
+      color: #818cf8;
+    }
+
+    /* Subtle copied confirmation tag */
+    .copied-tag {
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      color: #3fb950;
+      font-weight: bold;
+      margin-left: 8px;
+      display: none;
+    }
+
+    /* Modpack download bar inside the Server Info section */
+    .download-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 12px;
+      background-color: #0d1117;
+      transition: border-color 0.2s ease;
+    }
+
+    .download-box:hover {
+      border-color: #818cf8;
+    }
+
+    .download-filename {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: #e6edf3;
+      overflow-wrap: anywhere;
+    }
+
+    .download-meta {
+      display: block;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #8b949e;
+      margin-top: 3px;
+    }
+
+    .download-link {
+      display: inline-block;
+      background-color: #238636;
+      color: #ffffff !important;
+      border: 1px solid rgba(240, 246, 252, 0.1);
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .download-link:hover {
+      background-color: #2ea043;
+    }
+
+    /* Responsive 16:9 YouTube embed wrapper */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      margin-top: 12px;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Numbered installation steps */
+    ol.install-steps {
+      padding-left: 22px;
+      margin: 12px 0 0;
+      color: #d1d5db;
+    }
+
+    ol.install-steps li {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    ol.install-steps strong {
+      color: #f0f6fc;
+    }
+
+    /* Right color of the banner gradient (#e879f9) */
+    ol.install-steps code {
+      font-family: monospace;
+      font-size: 0.92rem;
+      background-color: #0d1117;
+      color: #e879f9;
+      border: 1px solid #30363d;
+      border-radius: 3px;
+      padding: 1px 6px;
+    }
+
+    /* Simple utilitarian footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="content-container">
+  <!-- Navigation back to Minecraft Directory -->
+  <nav class="top-nav">
+    <a href="/">&larr; Back to Minecraft Servers Directory</a>
+  </nav>
+
+  <!-- Centered Title and ASCII Banner -->
+  <div class="banner-wrapper">
+<pre class="banner">
+███████╗██████╗ ████████╗██╗  ██╗███████╗
+██╔════╝██╔══██╗╚══██╔══╝██║ ██╔╝██╔════╝
+█████╗  ██████╔╝   ██║   █████╔╝ ███████╗
+██╔══╝  ██╔══██╗   ██║   ██╔═██╗ ╚════██║
+███████╗██████╔╝   ██║   ██║  ██╗███████║
+╚══════╝╚═════╝    ╚═╝   ╚═╝  ╚═╝╚══════╝
+</pre>
+  </div>
+  <h1 class="pack-title">Everything But The Kitchen Sink</h1>
+  <hr>
+
+  <!-- EBTKS Modpack & Server Info Section -->
+  <div class="section-box">
+    <h2>EBTKS Modpack &amp; Server Info</h2>
+    <p><small>Click the server address below to copy the IP to your clipboard, or download the modpack archive.</small></p>
+
+    <div class="info-grid">
+      <div class="info-box info-box-full">
+        <span class="info-label">Server Address</span>
+        <button type="button" class="ip-link" onclick="copyIP('ebtks.minecraft.canzano.foundation', 'copied-ebtks-ip')">ebtks.minecraft.canzano.foundation</button>
+        <span class="copied-tag" id="copied-ebtks-ip">[Copied!]</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">Minecraft Version</span>
+        <span class="info-value">1.21.1</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">Recommended RAM</span>
+        <span class="info-value">8 GB &ndash; 12 GB</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">Mod Loader</span>
+        <span class="info-value">NeoForge (1.21.1)</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">Required Java</span>
+        <span class="info-value">Java 21</span>
+      </div>
+    </div>
+
+    <div class="download-box">
+      <div>
+        <span class="info-label">Modpack Download</span>
+        <span class="download-filename">Everything_But_The_Kitchen_Sink_MC_1.21.1.zip</span>
+        <span class="download-meta">Archive (.zip) &bull; ~108 MB</span>
+      </div>
+      <a class="download-link" href="https://github.com/NotVincentC/website-minecraft-homepage/releases/download/EBTKS/Everything_But_The_Kitchen_Sink_MC_1.21.1.zip">Download Modpack (.zip)</a>
+    </div>
+  </div>
+
+  <!-- Embedded YouTube Walkthrough Section -->
+  <div class="section-box">
+    <h2>Installation Video Walkthrough</h2>
+    <p><small>Tutorial video: <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener">https://youtu.be/dQw4w9WgXcQ</a></small></p>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+        title="Everything But The Kitchen Sink Installation Tutorial"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Step-by-Step Installation Tutorial Section -->
+  <div class="section-box">
+    <h2>Installation Tutorial</h2>
+    <ol class="install-steps">
+      <li><strong>Install a Modded Launcher:</strong> Install a launcher that supports modpack archives (such as Prism Launcher, Modrinth App, or CurseForge) and sign in with your Minecraft account.</li>
+      <li><strong>Download the Modpack:</strong> Download <code>Everything_But_The_Kitchen_Sink_MC_1.21.1.zip</code> using the download button in the info box above.</li>
+      <li><strong>Import the Modpack Archive:</strong> Create a new instance or import from file in your launcher, then select <code>Everything_But_The_Kitchen_Sink_MC_1.21.1.zip</code>.</li>
+      <li><strong>Verify Java &amp; Allocate RAM:</strong> In your instance settings, ensure <code>Java 21</code> is selected and allocate <strong>8 GB &ndash; 12 GB</strong> (<code>8192 MiB</code> to <code>12288 MiB</code>) of memory.</li>
+      <li><strong>Launch and Connect:</strong> Launch Minecraft <code>1.21.1</code>, open Multiplayer, and connect to <code>ebtks.minecraft.canzano.foundation</code>.</li>
+    </ol>
+  </div>
+
+  <!-- Disclaimer and Copyright Footer -->
+  <footer>
+    <hr>
+    <p><small><strong>The material and services provided are for authorized users only. Any unauthorized access is prohibited.</strong></small></p>
+    <p><small>&copy; 2026 Canzano Foundation. All rights reserved.</small></p>
+  </footer>
+</div>
+
+<script>
+  function showCopiedTag(tagId) {
+    const tag = document.getElementById(tagId);
+    if (tag) {
+      tag.style.display = 'inline';
+      setTimeout(() => {
+        tag.style.display = 'none';
+      }, 2000);
+    }
+  }
+
+  function fallbackCopyText(text, tagId) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      if (document.execCommand('copy')) {
+        showCopiedTag(tagId);
+      }
+    } catch (err) {
+      console.error('Fallback copy failed:', err);
+    }
+    document.body.removeChild(textArea);
+  }
+
+  function copyIP(ip, tagId) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ip)
+        .then(() => showCopiedTag(tagId))
+        .catch(() => fallbackCopyText(ip, tagId));
+    } else {
+      fallbackCopyText(ip, tagId);
+    }
+  }
+</script>
+
+</body>
+</html>
