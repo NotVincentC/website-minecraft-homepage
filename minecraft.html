@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canzano Foundation - Minecraft Servers</title>
+    <meta name="description" content="Official Minecraft server directory and access hub for the Canzano Foundation.">
+    <style>
+        /* Base page layout matching the Canzano Foundation index style */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        
+        /* Centers the main content block cleanly on the page */
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Flexbox wrapper that securely keeps the wide ASCII banner centered */
+        .banner-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            overflow-x: auto; /* Allows safe horizontal scroll on very small mobile screens without breaking layout */
+			filter: drop-shadow(2px 3px 1px rgba(0, 0, 0, 0.35));
+	   }
+
+        /* Forces ASCII art text to never wrap and remain strictly centered */
+        pre.banner {
+			background-image: linear-gradient(
+			to bottom,
+			#4ca626 0%,
+			#4ca626 15%,
+			#866043 36%,
+			#6b4930 100%
+			);
+			-webkit-background-clip: text;
+			background-clip: text;
+			
+			color: transparent;
+			font-weight: bold;
+            font-family: monospace;
+            font-size: 20px;
+            line-height: 0.95;
+			letter-spacing: -0.08em;
+            margin-bottom: 2px;
+            margin-top: 24px;
+            text-align: center;
+            white-space: pre !important;
+            word-wrap: normal !important;
+        }
+
+        /* Square-bulleted list for Minecraft server entries */
+        ul.servers-list {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+        ul.servers-list li {
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+        }
+        ul.servers-list pre {
+            margin: 0;
+            display: inline;
+            font-family: monospace;
+            font-size: 1.05rem;
+            white-space: pre-wrap;
+        }
+
+        /* Clickable server IP styling */
+        .ip-link {
+            color: #0000ee;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: monospace;
+            font-size: 1.05rem;
+        }
+        .ip-link:hover {
+            color: #551a8b;
+        }
+
+        /* Secondary link for modpack details (e.g. /EBTKS) */
+        .info-link {
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            margin-left: 8px;
+            color: #333333;
+        }
+
+        /* Live Status Badge Styling (Checking, Online, Offline) */
+        .status-badge {
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .status-checking {
+            background-color: #e0e0e0;
+            color: #555555;
+        }
+        .status-online {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-offline {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Subtle copied confirmation tag */
+        .copied-tag {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            color: #155724;
+            font-weight: bold;
+            margin-left: 6px;
+            display: none;
+        }
+
+        /* Simple utilitarian footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-container">
+        <!-- Centering Wrapper around ASCII Banner -->
+        <div class="banner-wrapper">
+            <pre class="banner">
+███╗   ███╗██╗███╗   ██╗███████╗ ██████╗██████╗  █████╗ ███████╗████████╗
+████╗ ████║██║████╗  ██║██╔════╝██╔════╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝
+██╔████╔██║██║██╔██╗ ██║█████╗  ██║     ██████╔╝███████║█████╗     ██║   
+██║╚██╔╝██║██║██║╚██╗██║██╔══╝  ██║     ██╔══██╗██╔══██║██╔══╝     ██║   
+██║ ╚═╝ ██║██║██║ ╚████║███████╗╚██████╗██║  ██║██║  ██║██║        ██║   
+╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝        ╚═╝   
+			</pre>
+			<!-- The font is ANSI Shadow from patorjk.com/software/taag-->
+        </div>
+        <h3>This directory lists all active Canzano Foundation Minecraft servers.</h3>
+        <hr>
+
+        <!-- Server List Section -->
+        <div>
+            <h3>Active Minecraft Servers</h3>
+            <p><small>Click any server address below to copy the IP to your clipboard.</small></p>
+            
+            <ul class="servers-list">
+                <!-- Flagship Modpack Server -->
+                <li>
+                    <pre><strong>Everything But The Kitchen Sink:</strong> <button type="button" class="ip-link" onclick="copyIP('ebtks.minecraft.canzano.foundation', 'copied-ebtks')">ebtks.minecraft.canzano.foundation</button></pre>
+                    <span class="copied-tag" id="copied-ebtks">[Copied!]</span>
+                    <span class="status-badge status-checking" id="status-ebtks">Checking...</span>
+                    <a href="/EBTKS" class="info-link">[Modpack Info]</a>
+                </li>
+            </ul>
+
+            <p>
+				Ensure your client version and modpack match the target server before connecting. 
+                For whitelist access or technical issues, please contact <a href="mailto:support@canzano.foundation">support@canzano.foundation</a>.
+            </p>
+            <p><a href="https://canzano.foundation/">&larr; Return to Canzano Foundation Main Hub</a></p>
+        </div>
+
+        <!-- Disclaimer and Copyright Footer -->
+        <footer>
+            <hr>
+            <p><small><strong>The material and services provided are for authorized users only. Any unauthorized access is prohibited.</strong></small></p>
+            <p><small>&copy; 2026 The Canzano Foundation. All rights reserved.</small></p>
+			<p><small>Not affiliated with Mojang Studios.</small></p>
+        </footer>
+    </div>
+
+    <!-- Live Minecraft Server Status & Clipboard Script -->
+    <script>
+        // Configuration list of Minecraft servers to query
+        const minecraftServers = [
+            { id: 'status-ebtks', address: 'ebtks.minecraft.canzano.foundation' },
+            { id: 'status-survival', address: 'survival.minecraft.canzano.foundation' },
+            { id: 'status-creative', address: 'creative.minecraft.canzano.foundation' }
+        ];
+
+        /**
+         * Queries the public mcsrvstat.us v3 API to check if a Minecraft server
+         * is reachable and updates its corresponding HTML status badge.
+         */
+        async function checkMinecraftStatus(server) {
+            const badge = document.getElementById(server.id);
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 8000); // 8-second timeout
+
+            try {
+                const response = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(server.address)}`, {
+                    method: 'GET',
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+
+                // data.online is true when the Minecraft server responds to a status ping
+                if (data && data.online === true) {
+                    const onlinePlayers = data.players ? data.players.online : 0;
+                    const maxPlayers = data.players ? data.players.max : 0;
+                    badge.textContent = `Online (${onlinePlayers}/${maxPlayers})`;
+                    badge.className = 'status-badge status-online';
+                } else {
+                    badge.textContent = 'Offline';
+                    badge.className = 'status-badge status-offline';
+                }
+            } catch (error) {
+                // Fallback to Offline if request times out or API cannot reach the server
+                badge.textContent = 'Offline';
+                badge.className = 'status-badge status-offline';
+            }
+        }
+
+        /**
+         * Copies the clicked server IP address to the user's clipboard
+         * and briefly displays a "[Copied!]" confirmation next to the link.
+         */
+        function copyIP(ipAddress, tagId) {
+            const tempInput = document.createElement('input');
+            tempInput.value = ipAddress;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                const tag = document.getElementById(tagId);
+                if (tag) {
+                    tag.style.display = 'inline';
+                    setTimeout(() => {
+                        tag.style.display = 'none';
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+
+            document.body.removeChild(tempInput);
+        }
+
+        // Run server status checks once the page DOM finishes loading
+        document.addEventListener('DOMContentLoaded', () => {
+            minecraftServers.forEach(checkMinecraftStatus);
+        });
+    </script>
+</body>
+</html>
